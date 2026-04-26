@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: instagram-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: GRAPH_VERSION
+        value: v21.0
+      - key: ENABLE_WRITE_TOOLS
+        value: "false"
+      - key: META_ACCESS_TOKEN
+        sync: false
+      - key: IG_USER_ID
+        sync: false
+      - key: APP_API_KEY
+        generateValue: true
